@@ -1,2 +1,2 @@
-tracker.db
+*.db
 __pycache__/
