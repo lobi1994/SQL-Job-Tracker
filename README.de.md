@@ -2,7 +2,7 @@
 
 [English](README.md) | **Deutsch**
 
-Eine kleine SQLite-Datenbank, die Bewerbungen erfasst, mit drei Auswertungsabfragen. Alle Firmen und Daten sind erfunden.
+Eine kleine SQLite-Datenbank, die Bewerbungen erfasst, mit sieben Auswertungsabfragen (inklusive CTEs, Window Functions und einer View). Alle Firmen und Daten sind erfunden.
 
 ## Starten
 
@@ -10,7 +10,7 @@ Eine kleine SQLite-Datenbank, die Bewerbungen erfasst, mit drei Auswertungsabfra
 python3 run.py
 ```
 
-Braucht nur Python 3 (sqlite3 ist eingebaut). Das Skript löscht `tracker.db`, baut sie aus `schema.sql` und `seed.sql` neu und gibt die Ergebnisse aus `queries.sql` aus.
+Braucht nur Python 3 (sqlite3 ist eingebaut). Das Skript löscht `tracker.db`, baut sie aus `schema.sql`, `seed.sql` und `views.sql` neu und gibt die Ergebnisse aus `queries.sql` aus.
 
 ## Dateien
 
@@ -18,7 +18,8 @@ Braucht nur Python 3 (sqlite3 ist eingebaut). Das Skript löscht `tracker.db`, b
 |---|---|
 | `schema.sql` | 5 Tabellen mit Fremdschlüsseln und CHECK-Regeln |
 | `seed.sql` | 10 erfundene Bewerbungen in 4 Branchen |
-| `queries.sql` | Rücklaufquote pro Branche, aktueller Status, Kosten pro Interview |
+| `queries.sql` | Rücklaufquote pro Branche, aktueller Status, Kosten pro Interview, Tage bis zur ersten Antwort, Branchen-Ranking, Zeitachse, Pipeline |
+| `views.sql` | View `v_current_status` (aktueller Status je Bewerbung) |
 | `run.py` | Baut die Datenbank neu und gibt die Ergebnisse aus |
 
 ## Schema

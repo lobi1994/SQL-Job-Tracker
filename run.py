@@ -1,4 +1,4 @@
-"""Rebuild tracker.db from schema.sql + seed.sql and print the results of queries.sql."""
+"""Rebuild tracker.db from schema.sql + seed.sql + views.sql and print the results of queries.sql."""
 import sqlite3
 from pathlib import Path
 
@@ -23,6 +23,7 @@ def main():
     con = sqlite3.connect(DB)
     con.executescript((HERE / "schema.sql").read_text(encoding="utf-8"))
     con.executescript((HERE / "seed.sql").read_text(encoding="utf-8"))
+    con.executescript((HERE / "views.sql").read_text(encoding="utf-8"))
     con.commit()
     print(f"Built {DB.name}\n")
 

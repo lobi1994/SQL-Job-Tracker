@@ -2,7 +2,7 @@
 
 **English** | [Deutsch](README.de.md)
 
-A small SQLite database that tracks job applications, with three analysis queries. All companies and data are made up.
+A small SQLite database that tracks job applications, with seven analysis queries (including CTEs, window functions and a view). All companies and data are made up.
 
 ## Run
 
@@ -10,7 +10,7 @@ A small SQLite database that tracks job applications, with three analysis querie
 python3 run.py
 ```
 
-Needs only Python 3 (sqlite3 is built in). The script deletes and rebuilds `tracker.db` from `schema.sql` and `seed.sql`, then prints the results of `queries.sql`.
+Needs only Python 3 (sqlite3 is built in). The script deletes and rebuilds `tracker.db` from `schema.sql`, `seed.sql` and `views.sql`, then prints the results of `queries.sql`.
 
 ## Files
 
@@ -18,7 +18,8 @@ Needs only Python 3 (sqlite3 is built in). The script deletes and rebuilds `trac
 |---|---|
 | `schema.sql` | 5 tables with foreign keys and CHECK constraints |
 | `seed.sql` | 10 fictional applications across 4 industries |
-| `queries.sql` | Response rate per industry, current status, cost per interview |
+| `queries.sql` | Response rate per industry, current status, cost per interview, days to first answer, industry ranking, timeline, pipeline |
+| `views.sql` | View `v_current_status` (current status per application) |
 | `run.py` | Rebuilds the database and prints the query results |
 
 ## Schema
